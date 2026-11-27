@@ -54,3 +54,7 @@ Contexto/
 Backend/src/__*.ts
 Backend/__*.js
 
+# Reportes generados de JMeter
+resultados_jmeter*.jtl
+reporte_jmeter_html/
+
