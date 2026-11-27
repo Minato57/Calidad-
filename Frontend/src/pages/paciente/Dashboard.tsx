@@ -188,7 +188,7 @@ export const Dashboard = () => {
 
                                     {/* CENTRO: timeline */}
                                     <div className="md:col-span-5 md:border-l md:border-r md:border-gray-100 md:px-6">
-                                        <p className="text-[10px] font-bold text-mute tracking-widest mb-5">
+                                        <p className="text-[11px] font-bold text-mute tracking-widest mb-5">
                                             {t.estadoProceso}
                                         </p>
                                         <Timeline
@@ -261,7 +261,7 @@ const Timeline = ({ reservadaLabel, recordatorioLabel, visitaLabel, recordatorio
     <div className="flex items-start justify-between">
         <div className="flex flex-col items-center flex-1">
             <div className="w-7 h-7 rounded-full bg-success flex items-center justify-center text-white text-xs font-bold">✓</div>
-            <span className="text-[10px] font-bold text-success mt-2">{reservadaLabel}</span>
+            <span className="text-[11px] font-bold text-success mt-2">{reservadaLabel}</span>
         </div>
         <div className="flex-1 h-0.5 bg-sky-main mt-3.5" />
         <div className="flex flex-col items-center flex-1">
@@ -273,7 +273,7 @@ const Timeline = ({ reservadaLabel, recordatorioLabel, visitaLabel, recordatorio
                     <div className="absolute inset-0 rounded-full border-2 border-sky-main opacity-40 animate-pulse-ring" />
                 </div>
             )}
-            <span className={`text-[10px] font-bold mt-2 ${recordatorioEnviado ? 'text-success' : 'text-sky-main'}`}>{recordatorioLabel}</span>
+            <span className={`text-[11px] font-bold mt-2 ${recordatorioEnviado ? 'text-success' : 'text-sky-main'}`}>{recordatorioLabel}</span>
         </div>
         <div className={`flex-1 h-0.5 mt-3.5 ${recordatorioEnviado ? 'bg-sky-main' : 'border-t-2 border-dashed border-gray-300'}`} />
         <div className="flex flex-col items-center flex-1">
@@ -285,7 +285,7 @@ const Timeline = ({ reservadaLabel, recordatorioLabel, visitaLabel, recordatorio
             ) : (
                 <div className="w-7 h-7 rounded-full bg-white border-2 border-gray-300" />
             )}
-            <span className={`text-[10px] font-bold mt-2 ${recordatorioEnviado ? 'text-sky-main' : 'text-mute'}`}>{visitaLabel}</span>
+            <span className={`text-[11px] font-bold mt-2 ${recordatorioEnviado ? 'text-sky-main' : 'text-mute'}`}>{visitaLabel}</span>
         </div>
     </div>
 );

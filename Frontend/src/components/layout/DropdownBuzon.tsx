@@ -83,7 +83,7 @@ export const DropdownBuzon = ({ abierto, onCerrar, onCambioNoLeidas }: DropdownB
                 <div className="flex items-center gap-2">
                     <h3 className="text-base font-extrabold text-ink">Notificaciones</h3>
                     {notificaciones.filter(n => !n.leida).length > 0 && (
-                        <span className="px-2 py-0.5 bg-danger text-white text-[10px] font-bold rounded-full">
+                        <span className="px-2 py-0.5 bg-danger text-white text-[11px] font-bold rounded-full">
                             {notificaciones.filter(n => !n.leida).length}
                         </span>
                     )}
@@ -178,7 +178,7 @@ const ItemNotificacion = ({ notificacion: n, onClick }: ItemProps) => {
                     <p className="text-xs text-mute mt-0.5 line-clamp-2">
                         {n.mensaje}
                     </p>
-                    <p className="text-[10px] text-mute-soft mt-1">
+                    <p className="text-[11px] text-mute-soft mt-1">
                         {tiempoRelativo(n.fecha_programada)}
                     </p>
                 </div>

@@ -19,7 +19,7 @@ export const Sidebar = () => {
 
     return (
         <aside className="w-60 bg-white border-r border-gray-100 min-h-[calc(100vh-60px)] p-4">
-            <p className="text-[10px] font-bold text-mute-soft tracking-widest mb-3 px-2">
+            <p className="text-[11px] font-bold text-mute-soft tracking-widest mb-3 px-2">
                 {t.gestionSistema}
             </p>
             <nav aria-label={t.gestionSistema} className="space-y-1">

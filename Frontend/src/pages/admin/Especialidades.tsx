@@ -241,8 +241,8 @@ export const Especialidades = () => {
                                         <div className="flex items-center gap-2">
                                             <h3 className="font-bold text-ink text-sm">{t.especialidadesTraducidas[e.nombre]?.nombre ?? e.nombre}</h3>
                                             <Badge variante={e.estado === 'ACTIVA' ? 'success' : 'gray'}>{e.estado}</Badge>
-                                            {e.fecha_inhabilitacion && <span className="text-[10px] text-danger font-semibold">⏸ inhab. {e.fecha_inhabilitacion}</span>}
-                                            {e.fecha_habilitacion && <span className="text-[10px] text-success font-semibold">▶ hab. {e.fecha_habilitacion}</span>}
+                                            {e.fecha_inhabilitacion && <span className="text-[11px] text-danger font-semibold">⏸ inhab. {e.fecha_inhabilitacion}</span>}
+                                            {e.fecha_habilitacion && <span className="text-[11px] text-success font-semibold">▶ hab. {e.fecha_habilitacion}</span>}
                                         </div>
                                         <p className="text-xs text-mute mt-0.5">{t.especialidadesTraducidas[e.nombre]?.descripcion ?? e.descripcion}</p>
                                     </div>
@@ -263,8 +263,8 @@ export const Especialidades = () => {
                                     <div className="flex items-center gap-2">
                                         <h3 className="font-bold text-ink text-sm">Dr. {m.nombres} {m.apellidos}</h3>
                                         {m.estado === 'INACTIVO' && <Badge variante="gray">INACTIVO</Badge>}
-                                        {m.fecha_inhabilitacion && <span className="text-[10px] text-danger font-semibold">⏸ inhab. {m.fecha_inhabilitacion}</span>}
-                                        {m.fecha_habilitacion && <span className="text-[10px] text-success font-semibold">▶ hab. {m.fecha_habilitacion}</span>}
+                                        {m.fecha_inhabilitacion && <span className="text-[11px] text-danger font-semibold">⏸ inhab. {m.fecha_inhabilitacion}</span>}
+                                        {m.fecha_habilitacion && <span className="text-[11px] text-success font-semibold">▶ hab. {m.fecha_habilitacion}</span>}
                                     </div>
                                     <p className="text-xs text-mute">{t.especialidadesTraducidas[m.especialidad]?.nombre ?? m.especialidad}</p>
                                 </div>

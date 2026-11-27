@@ -116,7 +116,7 @@ export const Header = () => {
                                       strokeLinecap="round" />
                             </svg>
                             {noLeidas > 0 && (
-                                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-danger text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white">
+                                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-danger text-white text-[11px] font-bold rounded-full flex items-center justify-center border-2 border-white">
                                     {noLeidas > 9 ? '9+' : noLeidas}
                                 </span>
                             )}
@@ -134,13 +134,13 @@ export const Header = () => {
                             type="button"
                             onClick={() => setAbiertoMenu(prev => !prev)}
                             className="flex items-center gap-2 group"
-                            aria-label="Menú de usuario"
                             aria-expanded={abiertoMenu}
                             aria-haspopup="menu"
                         >
                             <div className="w-10 h-10 rounded-full bg-gradient-to-br from-sky-main to-sky-deep flex items-center justify-center text-white text-sm font-bold">
                                 {user ? obtenerIniciales(user.nombres, user.apellidos) : '?'}
                             </div>
+                            <span className="sr-only">Menú de usuario</span>
                             <span aria-hidden="true" className="text-mute group-hover:text-ink-soft text-sm">▾</span>
                         </button>
 

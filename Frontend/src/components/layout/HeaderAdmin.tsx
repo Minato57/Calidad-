@@ -32,7 +32,7 @@ export const HeaderAdmin = () => {
                         </svg>
                     </div>
                     <span className="text-sm font-extrabold text-white leading-tight whitespace-pre-line">{t.tituloCentro}</span>
-                    <span className="px-3 py-1 bg-sky-main rounded-full text-[10px] font-bold text-white tracking-wider">
+                    <span className="px-3 py-1 bg-sky-main rounded-full text-[11px] font-bold text-white tracking-wider">
                         {badge}
                     </span>
                 </div>

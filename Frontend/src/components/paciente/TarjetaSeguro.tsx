@@ -55,7 +55,7 @@ export const TarjetaSeguro = ({ seguro, onVerificar, deshabilitado }: TarjetaSeg
                 <div className="min-w-0">
                     <p className={`text-sm font-bold ${estilo.texto}`}>
                         {titulo}
-                        {demo && <span className="ml-2 text-[10px] bg-gray-200 text-gray-700 px-2 py-0.5 rounded-full align-middle">MODO DEMO</span>}
+                        {demo && <span className="ml-2 text-[11px] bg-gray-200 text-gray-700 px-2 py-0.5 rounded-full align-middle">MODO DEMO</span>}
                     </p>
                     {seguro.detalle && seguro.estado !== 'SIN_VERIFICAR' && seguro.estado !== 'VENCIDO' && (
                         <p className="text-xs text-ink-soft mt-0.5">{seguro.detalle}</p>

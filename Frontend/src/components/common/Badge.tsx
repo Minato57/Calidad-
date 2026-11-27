@@ -65,7 +65,7 @@ export const Badge = ({ children, variante = 'sky', conPunto = false }: BadgePro
     }
 
     return (
-        <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide ${variantes[variante]}`}>
+        <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide ${variantes[variante]}`}>
             {conPunto && (
                 <span className={`w-1.5 h-1.5 rounded-full ${puntoColor[variante]}`} />
             )}

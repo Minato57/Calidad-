@@ -122,7 +122,7 @@ export const AccesibilidadMenu = () => {
                         <div className="flex items-center justify-between mb-3 border-b border-gray-100 pb-2">
                             <div>
                                 <p className="text-base font-extrabold text-ink">{t.accesibilidad}</p>
-                                <span className="text-[10px] font-bold text-sky-deep tracking-wider uppercase">ODS 10 · Inclusión</span>
+                                <span className="text-[11px] font-bold text-sky-deep tracking-wider uppercase">ODS 10 · Inclusión</span>
                             </div>
                             <button
                                 type="button"
@@ -169,7 +169,7 @@ export const AccesibilidadMenu = () => {
                             <div className="flex items-center justify-between p-2 rounded-xl bg-smoke">
                                 <div>
                                     <span className="text-xs font-bold text-ink block">1. 🔤 {t.tamanoTexto}</span>
-                                    <span className="text-[10px] text-mute">{tam}%</span>
+                                    <span className="text-[11px] text-mute">{tam}%</span>
                                 </div>
                                 <div className="flex gap-1">
                                     <button
@@ -219,7 +219,7 @@ export const AccesibilidadMenu = () => {
                             <div className="flex items-center justify-between p-2 rounded-xl bg-smoke">
                                 <div>
                                     <span className="text-xs font-bold text-ink block">4. 🔊 {t.lectorVoz}</span>
-                                    <span className="text-[10px] text-mute">{leyendoVoz ? t.leyendo : 'Text-to-speech'}</span>
+                                    <span className="text-[11px] text-mute">{leyendoVoz ? t.leyendo : 'Text-to-speech'}</span>
                                 </div>
                                 <button
                                     type="button"
@@ -255,7 +255,7 @@ export const AccesibilidadMenu = () => {
                             >
                                 {t.restablecer}
                             </button>
-                            <span className="text-[10px] text-mute">WCAG 2.1 AA</span>
+                            <span className="text-[11px] text-mute">WCAG 2.1 AA</span>
                         </div>
                     </div>
                 )}

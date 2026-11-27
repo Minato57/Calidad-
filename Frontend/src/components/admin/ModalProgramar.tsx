@@ -94,7 +94,7 @@ export const ModalProgramar = ({
                 {/* PROGRAMACIÓN EXISTENTE (lo que ya está en la BD) */}
                 {(fechaInhabActual || fechaHabActual) && (
                     <div className="bg-smoke rounded-lg p-4 mb-5">
-                        <p className="text-[10px] font-bold text-mute tracking-wider mb-2">{t.programacionActual}</p>
+                        <p className="text-[11px] font-bold text-mute tracking-wider mb-2">{t.programacionActual}</p>
                         {fechaInhabActual && (
                             <div className="flex items-center justify-between mb-2">
                                 <p className="text-xs text-ink-soft">🔴 <strong>{t.inhabilitar}</strong> desde: {fechaInhabActual}</p>
@@ -144,7 +144,7 @@ export const ModalProgramar = ({
                     </div>
                     <div className="grid grid-cols-7 gap-1 mb-1">
                         {['D','L','M','M','J','V','S'].map((d, i) => (
-                            <div key={i} className="text-center text-[10px] font-bold text-mute py-1">{d}</div>
+                            <div key={i} className="text-center text-[11px] font-bold text-mute py-1">{d}</div>
                         ))}
                     </div>
                     <div className="grid grid-cols-7 gap-1">

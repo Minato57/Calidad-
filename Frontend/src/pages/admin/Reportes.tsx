@@ -256,7 +256,7 @@ export const Reportes = () => {
 
 const StatCard = ({ label, valor, color }: { label: string; valor: number; color: string }) => (
     <Card className="px-4 py-3 text-center">
-        <p className="text-[10px] font-bold text-mute tracking-wider">{label}</p>
+        <p className="text-[11px] font-bold text-mute tracking-wider">{label}</p>
         <p className={`text-2xl font-extrabold ${color}`}>{valor}</p>
     </Card>
 );

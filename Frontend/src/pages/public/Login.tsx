@@ -108,13 +108,14 @@ export const Login = () => {
                             placeholder="••••••••"
                             required
                             autoComplete="current-password"
+                            className="pr-12"
                         />
                         <button
                             type="button"
                             onClick={() => setVerPass(!verPass)}
                             aria-label={verPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                             aria-pressed={verPass}
-                            className="absolute right-3 top-[38px] text-mute hover:text-sky-main text-sm"
+                            className="absolute right-1.5 top-[29px] w-9 h-9 flex items-center justify-center rounded-md text-mute hover:text-sky-main text-base"
                         >
                             <span aria-hidden="true">{verPass ? '🙈' : '👁'}</span>
                         </button>
