@@ -1,0 +1,44 @@
+# Análisis SonarCloud con COBERTURA.
+# El "Automatic Analysis" de SonarCloud NO importa reportes de cobertura;
+# por eso el análisis se hace aquí (CI) tras ejecutar las pruebas unitarias.
+#
+# Requisitos (una sola vez):
+#   1. SonarCloud > Proyecto > Administration > Analysis Method: desactivar "Automatic Analysis".
+#   2. GitHub > Settings > Secrets and variables > Actions: crear el secreto SONAR_TOKEN
+#      (SonarCloud > My Account > Security > Generate Token).
+name: SonarCloud
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+jobs:
+  sonarcloud:
+    name: Pruebas + análisis SonarCloud
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # historial completo: necesario para "New Code" y blame
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Backend/package-lock.json
+
+      - name: Instalar dependencias del backend
+        working-directory: Backend
+        run: npm ci
+
+      - name: Pruebas unitarias con cobertura (lcov)
+        working-directory: Backend
+        run: npm run test:coverage
+
+      - name: Análisis SonarCloud
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

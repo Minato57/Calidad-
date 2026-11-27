@@ -25,6 +25,9 @@ build/
 *.sw?
 
 # Logs
+coverage/
+*/coverage/
+.scannerwork/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
