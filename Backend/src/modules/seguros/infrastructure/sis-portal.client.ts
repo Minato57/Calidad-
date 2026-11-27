@@ -41,7 +41,10 @@ export class SisPortalClient {
     private agente: https.Agent | null = null;
 
     private get base(): string {
-        return (process.env.SIS_CONSULTA_URL || URL_POR_DEFECTO).replace(/\/+$/, '');
+        // Quita las barras finales sin regex (evita backtracking super-lineal, Sonar S8786 / ReDoS)
+        let url = process.env.SIS_CONSULTA_URL || URL_POR_DEFECTO;
+        while (url.endsWith('/')) url = url.slice(0, -1);
+        return url;
     }
 
     // Agente con las CA raíz de Node + el intermedio del portal (validación estricta).

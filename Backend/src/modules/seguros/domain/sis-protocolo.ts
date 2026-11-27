@@ -15,18 +15,18 @@ const SEP = '¬';
 // ---------- Cifrado del portal: desplaza cada carácter en +1 / -1 ----------
 export function cifrarSIS(data: string): string {
     let out = '';
-    for (let k = 0; k < data.length; k++) {
-        const x = data.charCodeAt(k);
-        out += String.fromCharCode(x < 255 ? x + 1 : 0);
+    for (const ch of data) {
+        const x = ch.codePointAt(0)!;
+        out += String.fromCodePoint(x < 255 ? x + 1 : 0);
     }
     return out;
 }
 
 export function descifrarSIS(rpta: string): string {
     let out = '';
-    for (let k = 0; k < rpta.length; k++) {
-        const x = rpta.charCodeAt(k);
-        out += String.fromCharCode(x === 0 ? 255 : x - 1);
+    for (const ch of rpta) {
+        const x = ch.codePointAt(0)!;
+        out += String.fromCodePoint(x === 0 ? 255 : x - 1);
     }
     return out;
 }

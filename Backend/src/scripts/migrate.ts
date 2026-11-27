@@ -50,7 +50,7 @@ async function main() {
 
     const dir = path.join(__dirname, '..', '..', 'sql');
     if (fs.existsSync(dir)) {
-        const archivos = fs.readdirSync(dir).filter(f => f.endsWith('.sql')).sort();
+        const archivos = fs.readdirSync(dir).filter(f => f.endsWith('.sql')).sort((a, b) => a.localeCompare(b));
         for (const f of archivos) {
             const sql = fs.readFileSync(path.join(dir, f), 'utf8');
             await sqlConn.query(sql);

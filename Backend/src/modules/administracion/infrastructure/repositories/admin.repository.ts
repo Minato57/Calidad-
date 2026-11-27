@@ -74,7 +74,7 @@ export class AdminRepository implements IAdminRepository {
 
             const idsCitas    = citas.map((c: any) => Number(c.id_cita));
             const idsHorarios = citas.map((c: any) => Number(c.id_horario));
-            const marcas = (n: number) => Array(n).fill('?').join(',');
+            const marcas = (n: number) => new Array(n).fill('?').join(',');
 
             // a) Cancelar las citas y liberar sus horarios
             await tx.query(`UPDATE citas SET estado = 'CANCELADA' WHERE id_cita IN (${marcas(idsCitas.length)})`, idsCitas);
