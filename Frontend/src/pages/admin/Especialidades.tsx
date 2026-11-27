@@ -205,8 +205,8 @@ export const Especialidades = () => {
                                 <Input label={t.nombres} value={nombresMed} onChange={(e) => setNombresMed(e.target.value)} placeholder="Andrea" required />
                                 <Input label={t.apellidos} value={apellidosMed} onChange={(e) => setApellidosMed(e.target.value)} placeholder="Torres" required />
                                 <div>
-                                    <label className="block text-xs font-semibold text-ink-soft mb-2">{t.especialidad}</label>
-                                    <select value={espMed} onChange={(e) => setEspMed(Number(e.target.value))}
+                                    <label htmlFor="medico-especialidad" className="block text-xs font-semibold text-ink-soft mb-2">{t.especialidad}</label>
+                                    <select id="medico-especialidad" value={espMed} onChange={(e) => setEspMed(Number(e.target.value))}
                                         className="w-full px-4 py-3 text-sm bg-white rounded-lg border border-gray-200 focus:border-sky-main outline-none">
                                         <option value={0}>{t.seleccionaPuntos}</option>
                                         {activas.map(e => <option key={e.id_especialidad} value={e.id_especialidad}>{t.especialidadesTraducidas[e.nombre]?.nombre ?? e.nombre}</option>)}

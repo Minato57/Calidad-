@@ -194,6 +194,8 @@ export const MisCitas = () => {
                     {filtros.map(f => (
                         <button
                             key={f.id}
+                            type="button"
+                            aria-pressed={filtro === f.id}
                             onClick={() => setFiltro(f.id)}
                             className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer
                                 ${filtro === f.id ? 'bg-sky-main text-white shadow-card' : 'bg-white text-mute hover:bg-sky-soft hover:text-sky-deep'}`}
@@ -301,9 +303,9 @@ export const MisCitas = () => {
                                     <div className="flex flex-wrap items-center gap-4">
                                         <div className="flex-1 min-w-[200px]">
                                             <div className="flex items-center gap-2 mb-1">
-                                                <h3 className="font-bold text-ink text-base">
+                                                <h2 className="font-bold text-ink text-base">
                                                     {(cita.especialidad ? (t.especialidadesTraducidas[cita.especialidad]?.nombre ?? cita.especialidad) : t.especialidad)}
-                                                </h3>
+                                                </h2>
                                                 <BadgeEstadoCita estado={cita.estado} />
                                             </div>
                                             {cita.medico_nombres && (
@@ -368,6 +370,7 @@ export const MisCitas = () => {
                                 <Boton
                                     tamano="sm"
                                     variante="secondary"
+                                    aria-label="Página anterior"
                                     disabled={paginaSegura === 1}
                                     onClick={() => setPagina(p => Math.max(1, p - 1))}
                                 >
@@ -379,6 +382,7 @@ export const MisCitas = () => {
                                 <Boton
                                     tamano="sm"
                                     variante="secondary"
+                                    aria-label="Página siguiente"
                                     disabled={paginaSegura === totalPaginas}
                                     onClick={() => setPagina(p => Math.min(totalPaginas, p + 1))}
                                 >

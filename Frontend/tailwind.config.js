@@ -7,11 +7,11 @@ export default {
     theme: {
         extend: {
             colors: {
-                // Celeste (color principal)
+                // Celeste (color principal - ajustado a WCAG 2.1 AA >= 4.5:1)
                 'sky-soft':   '#E0F2FE',
-                'sky-main':   '#0EA5E9',
-                'sky-deep':   '#0369A1',
-                'sky-bright': '#38BDF8',
+                'sky-main':   '#0369A1',
+                'sky-deep':   '#075985',
+                'sky-bright': '#026AA7',
 
                 // Azul (acento para títulos/header)
                 'blue-deep':  '#1E3A8A',
@@ -23,17 +23,17 @@ export default {
                 // Texto
                 'ink':        '#0F172A',
                 'ink-soft':   '#1E293B',
-                'mute':       '#64748B',
-                'mute-soft':  '#94A3B8',
+                'mute':       '#475569',
+                'mute-soft':  '#526071',
 
                 // Estados
-                'success':       '#10B981',
+                'success':       '#047857',
                 'success-soft':  '#DCFCE7',
                 'success-deep':  '#15803D',
-                'danger':        '#EF4444',
+                'danger':        '#B91C1C',
                 'danger-soft':   '#FEF2F2',
                 'danger-border': '#FECACA',
-                'warning':       '#F59E0B',
+                'warning':       '#B45309',
                 'warning-soft':  '#FFFBEB',
             },
             fontFamily: {

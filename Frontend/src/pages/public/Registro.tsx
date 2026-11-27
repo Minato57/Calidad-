@@ -83,7 +83,7 @@ export const Registro = () => {
     if (exito) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-sky-soft via-blue-50 to-smoke">
-                <div className="bg-white rounded-3xl shadow-card p-12 max-w-md text-center">
+                <main id="contenido-principal" className="bg-white rounded-3xl shadow-card p-12 max-w-md text-center">
                     <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-success flex items-center justify-center">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <path d="M5 12 L10 17 L19 8"
@@ -91,9 +91,9 @@ export const Registro = () => {
                                   strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                     </div>
-                    <h2 className="text-2xl font-extrabold text-blue-deep mb-2">¡Cuenta creada!</h2>
+                    <h1 className="text-2xl font-extrabold text-blue-deep mb-2">¡Cuenta creada!</h1>
                     <p className="text-sm text-mute">Te estamos redirigiendo al login...</p>
-                </div>
+                </main>
             </div>
         );
     }
@@ -101,7 +101,7 @@ export const Registro = () => {
     // ===== Formulario =====
     return (
         <div className="min-h-screen flex items-center justify-center py-10 bg-gradient-to-br from-sky-soft via-blue-50 to-smoke">
-            <div className="w-full max-w-2xl bg-white rounded-3xl shadow-card p-10">
+            <main id="contenido-principal" className="w-full max-w-2xl bg-white rounded-3xl shadow-card p-10">
                 {/* Header */}
                 <div className="text-center mb-6">
                     <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-sky-main to-sky-deep flex items-center justify-center">
@@ -116,7 +116,7 @@ export const Registro = () => {
                 <form onSubmit={handleSubmit} className="space-y-4">
                     {/* Datos personales */}
                     <div>
-                        <h3 className="text-xs font-bold text-sky-deep uppercase tracking-widest mb-3">{t.datosPersonales}</h3>
+                        <h2 className="text-xs font-bold text-sky-deep uppercase tracking-widest mb-3">{t.datosPersonales}</h2>
                         <div className="grid grid-cols-2 gap-3">
                             <Input
                                 label={t.nombres}
@@ -188,7 +188,7 @@ export const Registro = () => {
 
                     {/* Credenciales */}
                     <div>
-                        <h3 className="text-xs font-bold text-sky-deep uppercase tracking-widest mb-3">Credenciales de acceso</h3>
+                        <h2 className="text-xs font-bold text-sky-deep uppercase tracking-widest mb-3">Credenciales de acceso</h2>
                         <div className="space-y-3">
                             <Input
                                 label={t.correoElectronico}
@@ -221,9 +221,9 @@ export const Registro = () => {
 
                     {/* Error */}
                     {error && (
-                        <div className="p-3 bg-danger-soft border border-danger-border rounded-lg">
+                        <div role="alert" className="p-3 bg-danger-soft border border-danger-border rounded-lg">
                             <p className="text-xs text-danger font-semibold flex items-center gap-2">
-                                <span>⚠</span> {error}
+                                <span aria-hidden="true">⚠</span> {error}
                             </p>
                         </div>
                     )}
@@ -257,7 +257,7 @@ export const Registro = () => {
                         </Link>
                     </p>
                 </div>
-            </div>
+            </main>
         </div>
     );
 };

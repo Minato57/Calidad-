@@ -769,21 +769,21 @@ const PasoHorario = ({
                         {creandoDep && (
                             <div className="space-y-3 bg-white rounded-lg p-3 border border-gray-200">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                                    <input value={depNombres} onChange={(e) => onDepNombres(e.target.value)}
+                                    <input aria-label="Nombres del menor" value={depNombres} onChange={(e) => onDepNombres(e.target.value)}
                                         placeholder="Nombres" maxLength={100}
                                         className="px-3 py-2 text-sm bg-white rounded-lg border border-gray-200 focus:border-sky-main outline-none" />
-                                    <input value={depApellidos} onChange={(e) => onDepApellidos(e.target.value)}
+                                    <input aria-label="Apellidos del menor" value={depApellidos} onChange={(e) => onDepApellidos(e.target.value)}
                                         placeholder="Apellidos" maxLength={100}
                                         className="px-3 py-2 text-sm bg-white rounded-lg border border-gray-200 focus:border-sky-main outline-none" />
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                                    <input value={depDni} onChange={(e) => onDepDni(e.target.value.replace(/\D/g, '').slice(0, 8))}
+                                    <input aria-label="DNI del menor" value={depDni} onChange={(e) => onDepDni(e.target.value.replace(/\D/g, '').slice(0, 8))}
                                         placeholder="DNI (8 dígitos)" maxLength={8}
                                         className="px-3 py-2 text-sm bg-white rounded-lg border border-gray-200 focus:border-sky-main outline-none" />
-                                    <input type="date" value={depFechaNac} onChange={(e) => onDepFechaNac(e.target.value)}
+                                    <input aria-label="Fecha de nacimiento del menor" type="date" value={depFechaNac} onChange={(e) => onDepFechaNac(e.target.value)}
                                         className="px-3 py-2 text-sm bg-white rounded-lg border border-gray-200 focus:border-sky-main outline-none" />
                                 </div>
-                                <select value={depParentesco} onChange={(e) => onDepParentesco(e.target.value)}
+                                <select aria-label="Parentesco con el menor" value={depParentesco} onChange={(e) => onDepParentesco(e.target.value)}
                                     className="w-full px-3 py-2 text-sm bg-white rounded-lg border border-gray-200 focus:border-sky-main outline-none">
                                     <option value="">¿Qué eres del menor?</option>
                                     {PARENTESCOS.map(p => <option key={p} value={p}>{p}</option>)}
@@ -801,15 +801,15 @@ const PasoHorario = ({
                 )}
 
                 <div>
-                    <label className="block text-xs font-semibold text-ink-soft mb-2">{t.motivoConsultaReq}</label>
-                    <textarea value={motivo} onChange={(e) => onMotivo(e.target.value)}
+                    <label htmlFor="reserva-motivo" className="block text-xs font-semibold text-ink-soft mb-2">{t.motivoConsultaReq}</label>
+                    <textarea id="reserva-motivo" value={motivo} onChange={(e) => onMotivo(e.target.value)}
                         placeholder={t.placeholderMotivo}
                         rows={3} required maxLength={500}
                         className="w-full px-4 py-3 text-sm bg-white rounded-lg border border-gray-200 focus:border-sky-main outline-none resize-none" />
                 </div>
                 <div>
-                    <label className="block text-xs font-semibold text-ink-soft mb-2">{t.notasAdicionalesOpc}</label>
-                    <textarea value={notas} onChange={(e) => onNotas(e.target.value)}
+                    <label htmlFor="reserva-notas" className="block text-xs font-semibold text-ink-soft mb-2">{t.notasAdicionalesOpc}</label>
+                    <textarea id="reserva-notas" value={notas} onChange={(e) => onNotas(e.target.value)}
                         placeholder="Información extra para el médico" rows={2} maxLength={1000}
                         className="w-full px-4 py-3 text-sm bg-white rounded-lg border border-gray-200 focus:border-sky-main outline-none resize-none" />
                 </div>

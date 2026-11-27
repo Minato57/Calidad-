@@ -106,34 +106,37 @@ export const Dashboard = () => {
 
                 {/* ===== BLOQUE PROTAGONISTA ===== */}
                 <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-bright via-sky-main to-sky-deep p-10 md:p-12 shadow-cta mb-8">
-                    <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-white opacity-10 -mr-20 -mt-20" />
-                    <div className="absolute bottom-0 right-32 w-40 h-40 rounded-full bg-white opacity-5" />
-                    <div className="absolute -bottom-10 -left-10 w-48 h-48 rounded-full bg-white opacity-10" />
+                    <div aria-hidden="true">
+                        <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-white opacity-10 -mr-20 -mt-20" />
+                        <div className="absolute bottom-0 right-32 w-40 h-40 rounded-full bg-white opacity-5" />
+                        <div className="absolute -bottom-10 -left-10 w-48 h-48 rounded-full bg-white opacity-10" />
+                    </div>
 
                     <div className="relative z-10 max-w-3xl">
-                        <p className="text-xs font-bold text-white opacity-90 tracking-[0.3em] mb-4">
+                        <p className="text-xs font-bold text-white tracking-[0.3em] mb-4">
                             {t.reservaEnSegundos}
                         </p>
                         <h2 className="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-3">
                             {t.necesitasAtencionMedica}
                         </h2>
-                        <p className="text-base text-white opacity-95 mb-8">
+                        <p className="text-base text-white mb-8">
                             {t.agendaConEspecialista}
                         </p>
                         <div className="flex flex-wrap items-center gap-3">
                             <button
+                                type="button"
                                 onClick={() => navigate('/paciente/reservar')}
                                 className="inline-flex items-center gap-2 px-7 py-4 bg-white hover:bg-smoke rounded-xl shadow-lg font-extrabold text-sky-deep transition-all cursor-pointer"
                             >
-                                <span className="text-xl">+</span>
+                                <span aria-hidden="true" className="text-xl">+</span>
                                 <span>{t.agendarNuevaCita}</span>
-                                <span>→</span>
+                                <span aria-hidden="true">→</span>
                             </button>
-                            <span className="inline-flex items-center gap-1 px-4 py-2 bg-white/15 backdrop-blur rounded-full text-white text-xs font-semibold">
-                                ⚡ {t.enUnMinuto}
+                            <span className="inline-flex items-center gap-1 px-4 py-2 bg-blue-deep/40 backdrop-blur rounded-full text-white text-xs font-semibold">
+                                <span aria-hidden="true">⚡</span> {t.enUnMinuto}
                             </span>
-                            <span className="inline-flex items-center gap-1 px-4 py-2 bg-white/15 backdrop-blur rounded-full text-white text-xs font-semibold">
-                                📋 {t.multiplesEspecialidades}
+                            <span className="inline-flex items-center gap-1 px-4 py-2 bg-blue-deep/40 backdrop-blur rounded-full text-white text-xs font-semibold">
+                                <span aria-hidden="true">📋</span> {t.multiplesEspecialidades}
                             </span>
                         </div>
                     </div>

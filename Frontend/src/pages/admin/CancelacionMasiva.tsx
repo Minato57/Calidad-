@@ -80,8 +80,8 @@ export const CancelacionMasiva = () => {
                                 required />
 
                             <div>
-                                <label className="block text-xs font-semibold text-ink-soft mb-2">{t.especialidad}</label>
-                                <select value={esp} onChange={(e) => setEsp(Number(e.target.value))}
+                                <label htmlFor="cancelacion-esp" className="block text-xs font-semibold text-ink-soft mb-2">{t.especialidad}</label>
+                                <select id="cancelacion-esp" value={esp} onChange={(e) => setEsp(Number(e.target.value))}
                                     className="w-full px-4 py-3 text-sm bg-white rounded-lg border border-gray-200 focus:border-sky-main outline-none">
                                     <option value={0}>Selecciona...</option>
                                     {especialidades.map(e => <option key={e.id_especialidad} value={e.id_especialidad}>{e.nombre}</option>)}
@@ -89,15 +89,15 @@ export const CancelacionMasiva = () => {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-ink-soft mb-2">{t.motivo}</label>
-                                <textarea value={motivo} onChange={(e) => setMotivo(e.target.value)}
+                                <label htmlFor="cancelacion-motivo" className="block text-xs font-semibold text-ink-soft mb-2">{t.motivo}</label>
+                                <textarea id="cancelacion-motivo" value={motivo} onChange={(e) => setMotivo(e.target.value)}
                                     placeholder="Ej: Feriado nacional, el centro permanecerá cerrado"
                                     rows={3} maxLength={300}
                                     className="w-full px-4 py-3 text-sm bg-white rounded-lg border border-gray-200 focus:border-sky-main outline-none resize-none" />
                             </div>
 
                             {msg && (
-                                <div className={`p-3 rounded-lg ${msg.ok ? 'bg-success-soft' : 'bg-danger-soft'}`}>
+                                <div role="alert" className={`p-3 rounded-lg ${msg.ok ? 'bg-success-soft' : 'bg-danger-soft'}`}>
                                     <p className={`text-xs font-semibold ${msg.ok ? 'text-success-deep' : 'text-danger'}`}>{msg.texto}</p>
                                 </div>
                             )}

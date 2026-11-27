@@ -69,7 +69,7 @@ export const Header = () => {
                 </div>
 
                 {/* Nav central */}
-                <nav className="hidden md:flex items-center gap-8">
+                <nav aria-label="Navegación principal" className="hidden md:flex items-center gap-8">
                     <NavLink to="/paciente/inicio" className={linkClass}>
                         {({ isActive }) => (
                             <>
@@ -101,9 +101,11 @@ export const Header = () => {
                     {/* Buzón */}
                     <div className="relative">
                         <button
+                            type="button"
                             onClick={() => setAbiertoBuzon(prev => !prev)}
                             className="relative w-10 h-10 rounded-full bg-smoke hover:bg-sky-soft flex items-center justify-center transition-colors"
                             aria-label={t.notificaciones}
+                            aria-expanded={abiertoBuzon}
                         >
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                 <path d="M6 8a6 6 0 0 1 12 0v5l1.5 2.5h-15L6 13V8z"
@@ -129,13 +131,17 @@ export const Header = () => {
                     {/* Avatar con menú */}
                     <div className="relative" ref={menuRef}>
                         <button
+                            type="button"
                             onClick={() => setAbiertoMenu(prev => !prev)}
                             className="flex items-center gap-2 group"
+                            aria-label="Menú de usuario"
+                            aria-expanded={abiertoMenu}
+                            aria-haspopup="menu"
                         >
                             <div className="w-10 h-10 rounded-full bg-gradient-to-br from-sky-main to-sky-deep flex items-center justify-center text-white text-sm font-bold">
                                 {user ? obtenerIniciales(user.nombres, user.apellidos) : '?'}
                             </div>
-                            <span className="text-mute group-hover:text-ink-soft text-sm">▾</span>
+                            <span aria-hidden="true" className="text-mute group-hover:text-ink-soft text-sm">▾</span>
                         </button>
 
                         {abiertoMenu && (
@@ -146,23 +152,26 @@ export const Header = () => {
                                 </div>
 
                                 <button
+                                    type="button"
                                     onClick={() => { setAbiertoMenu(false); navigate('/paciente/perfil'); }}
                                     className="w-full px-4 py-3 text-left text-sm text-ink-soft hover:bg-sky-soft hover:text-sky-deep transition-colors flex items-center gap-3"
                                 >
-                                    <span>👤</span> {t.miPerfil}
+                                    <span aria-hidden="true">👤</span> {t.miPerfil}
                                 </button>
                                 <button
+                                    type="button"
                                     onClick={() => { setAbiertoMenu(false); navigate('/paciente/mis-citas'); }}
                                     className="w-full px-4 py-3 text-left text-sm text-ink-soft hover:bg-sky-soft hover:text-sky-deep transition-colors flex items-center gap-3"
                                 >
-                                    <span>📅</span> {t.misCitas}
+                                    <span aria-hidden="true">📅</span> {t.misCitas}
                                 </button>
                                 <div className="h-px bg-gray-100" />
                                 <button
+                                    type="button"
                                     onClick={cerrarSesion}
                                     className="w-full px-4 py-3 text-left text-sm text-danger hover:bg-danger-soft transition-colors flex items-center gap-3"
                                 >
-                                    <span>🚪</span> {t.cerrarSesion}
+                                    <span aria-hidden="true">🚪</span> {t.cerrarSesion}
                                 </button>
                             </div>
                         )}

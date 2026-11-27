@@ -117,18 +117,18 @@ export const Reportes = () => {
                     <Card className="p-5 mb-6">
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                             <div>
-                                <label className="block text-xs font-bold text-mute mb-1">{t.desde}</label>
-                                <input type="date" value={desde} onChange={(e) => setDesde(e.target.value)}
+                                <label htmlFor="reporte-desde" className="block text-xs font-bold text-mute mb-1">{t.desde}</label>
+                                <input id="reporte-desde" type="date" value={desde} onChange={(e) => setDesde(e.target.value)}
                                     className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm bg-white focus:outline-none focus:border-sky-main" />
                             </div>
                             <div>
-                                <label className="block text-xs font-bold text-mute mb-1">{t.hasta}</label>
-                                <input type="date" value={hasta} onChange={(e) => setHasta(e.target.value)}
+                                <label htmlFor="reporte-hasta" className="block text-xs font-bold text-mute mb-1">{t.hasta}</label>
+                                <input id="reporte-hasta" type="date" value={hasta} onChange={(e) => setHasta(e.target.value)}
                                     className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm bg-white focus:outline-none focus:border-sky-main" />
                             </div>
                             <div>
-                                <label className="block text-xs font-bold text-mute mb-1">{t.especialidad}</label>
-                                <select value={idEsp} onChange={(e) => setIdEsp(e.target.value)}
+                                <label htmlFor="reporte-esp" className="block text-xs font-bold text-mute mb-1">{t.especialidad}</label>
+                                <select id="reporte-esp" value={idEsp} onChange={(e) => setIdEsp(e.target.value)}
                                     className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm bg-white focus:outline-none focus:border-sky-main">
                                     <option value="">{t.todas}</option>
                                     {especialidades.map(e => (
@@ -137,8 +137,8 @@ export const Reportes = () => {
                                 </select>
                             </div>
                             <div>
-                                <label className="block text-xs font-bold text-mute mb-1">{t.medico}</label>
-                                <select value={idMedico} onChange={(e) => setIdMedico(e.target.value)}
+                                <label htmlFor="reporte-medico" className="block text-xs font-bold text-mute mb-1">{t.medico}</label>
+                                <select id="reporte-medico" value={idMedico} onChange={(e) => setIdMedico(e.target.value)}
                                     className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm bg-white focus:outline-none focus:border-sky-main">
                                     <option value="">{t.todos}</option>
                                     {medicosFiltrados.map(m => (
@@ -147,8 +147,8 @@ export const Reportes = () => {
                                 </select>
                             </div>
                             <div>
-                                <label className="block text-xs font-bold text-mute mb-1">{t.estado}</label>
-                                <select value={estado} onChange={(e) => setEstado(e.target.value)}
+                                <label htmlFor="reporte-estado" className="block text-xs font-bold text-mute mb-1">{t.estado}</label>
+                                <select id="reporte-estado" value={estado} onChange={(e) => setEstado(e.target.value)}
                                     className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm bg-white focus:outline-none focus:border-sky-main">
                                     {estados.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
                                 </select>
@@ -185,8 +185,9 @@ export const Reportes = () => {
                     {citas.length > 0 && (
                         <>
                         <div className="flex items-center justify-end gap-2 mb-3">
-                            <span className="text-xs font-bold text-mute">{t.descargarComo}</span>
+                            <label htmlFor="reporte-formato" className="text-xs font-bold text-mute">{t.descargarComo}</label>
                             <select
+                                id="reporte-formato"
                                 value={formato}
                                 onChange={(e) => setFormato(e.target.value as 'PDF' | 'CSV')}
                                 className="px-3 py-2 rounded-lg border border-gray-200 text-sm bg-white focus:outline-none focus:border-sky-main"

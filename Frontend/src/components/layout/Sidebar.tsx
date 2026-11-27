@@ -22,7 +22,7 @@ export const Sidebar = () => {
             <p className="text-[10px] font-bold text-mute-soft tracking-widest mb-3 px-2">
                 {t.gestionSistema}
             </p>
-            <nav className="space-y-1">
+            <nav aria-label={t.gestionSistema} className="space-y-1">
                 {opciones.map(op => (
                     <NavLink
                         key={op.to}
@@ -34,7 +34,7 @@ export const Sidebar = () => {
                                 : 'text-mute hover:bg-smoke hover:text-ink-soft'}
                         `}
                     >
-                        <span>{op.icono}</span>
+                        <span aria-hidden="true">{op.icono}</span>
                         <span>{op.label}</span>
                     </NavLink>
                 ))}

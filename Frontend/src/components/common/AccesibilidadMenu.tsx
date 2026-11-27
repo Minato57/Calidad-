@@ -51,6 +51,16 @@ export const AccesibilidadMenu = () => {
         localStorage.setItem(KEY_CURSOR, cursorGrande ? '1' : '0');
     }, [cursorGrande]);
 
+    // Cerrar diálogo con tecla Escape
+    useEffect(() => {
+        if (!abierto) return;
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setAbierto(false);
+        };
+        document.addEventListener('keydown', handleKeyDown);
+        return () => document.removeEventListener('keydown', handleKeyDown);
+    }, [abierto]);
+
     // 5. Lector de voz (Text to Speech)
     const toggleLectorVoz = () => {
         if (!('speechSynthesis' in window)) {
@@ -102,7 +112,7 @@ export const AccesibilidadMenu = () => {
         <>
             <a href="#contenido-principal" className="skip-link">{t.saltarContenido}</a>
 
-            <div className="fixed top-1/2 -translate-y-1/2 right-4 z-50 flex items-center gap-3">
+            <aside aria-label={t.accesibilidad} className="fixed top-1/2 -translate-y-1/2 right-4 z-50 flex items-center gap-3">
                 {abierto && (
                     <div
                         role="dialog"
@@ -117,10 +127,10 @@ export const AccesibilidadMenu = () => {
                             <button
                                 type="button"
                                 onClick={() => setAbierto(false)}
-                                className="text-gray-400 hover:text-gray-600 font-bold text-sm p-1"
+                                className="text-mute hover:text-ink font-bold text-sm p-1"
                                 aria-label="Cerrar"
                             >
-                                ✕
+                                <span aria-hidden="true">✕</span>
                             </button>
                         </div>
 
@@ -257,9 +267,9 @@ export const AccesibilidadMenu = () => {
                     onClick={() => setAbierto(v => !v)}
                     className="w-16 h-16 rounded-full bg-sky-main hover:bg-sky-main/90 text-white text-3xl shadow-2xl flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 focus:outline-none focus:ring-4 focus:ring-sky-main/40 cursor-pointer"
                 >
-                    ♿
+                    <span aria-hidden="true">♿</span>
                 </button>
-            </div>
+            </aside>
         </>
     );
 };

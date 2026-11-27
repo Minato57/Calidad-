@@ -55,11 +55,13 @@ export const Login = () => {
 
     return (
         <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-sky-soft via-blue-50 to-smoke">
-            <div className="absolute top-20 left-20 w-72 h-72 rounded-full bg-sky-main opacity-[0.05] blur-3xl" />
-            <div className="absolute bottom-20 right-20 w-96 h-96 rounded-full bg-blue-deep opacity-[0.04] blur-3xl" />
-            <div className="absolute top-1/2 left-10 w-40 h-40 rounded-full bg-sky-main opacity-[0.06] blur-2xl" />
+            <div aria-hidden="true">
+                <div className="absolute top-20 left-20 w-72 h-72 rounded-full bg-sky-main opacity-[0.05] blur-3xl" />
+                <div className="absolute bottom-20 right-20 w-96 h-96 rounded-full bg-blue-deep opacity-[0.04] blur-3xl" />
+                <div className="absolute top-1/2 left-10 w-40 h-40 rounded-full bg-sky-main opacity-[0.06] blur-2xl" />
+            </div>
 
-            <div className="relative z-10 w-full max-w-md bg-white rounded-3xl shadow-card p-10">
+            <main id="contenido-principal" className="relative z-10 w-full max-w-md bg-white rounded-3xl shadow-card p-10">
                 {/* Logo */}
                 <div className="flex justify-center mb-6">
                     <div className="w-20 h-20 rounded-full bg-gradient-to-br from-sky-main to-sky-deep flex items-center justify-center shadow-cta">
@@ -110,17 +112,18 @@ export const Login = () => {
                         <button
                             type="button"
                             onClick={() => setVerPass(!verPass)}
+                            aria-label={verPass ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                            aria-pressed={verPass}
                             className="absolute right-3 top-[38px] text-mute hover:text-sky-main text-sm"
-                            tabIndex={-1}
                         >
-                            {verPass ? '🙈' : '👁'}
+                            <span aria-hidden="true">{verPass ? '🙈' : '👁'}</span>
                         </button>
                     </div>
 
                     {error && (
-                        <div className="p-3 bg-danger-soft border border-danger-border rounded-lg">
+                        <div role="alert" className="p-3 bg-danger-soft border border-danger-border rounded-lg">
                             <p className="text-xs text-danger font-semibold flex items-center gap-2">
-                                <span>⚠</span> {error}
+                                <span aria-hidden="true">⚠</span> {error}
                             </p>
                         </div>
                     )}
@@ -156,11 +159,11 @@ export const Login = () => {
                         </Link>
                     </p>
                 </div>
-            </div>
+            </main>
 
-            <p className="absolute bottom-6 text-xs text-mute z-10">
-                © 2026 Centro de Salud Materno Infantil San Genaro de Villa
-            </p>
+            <footer className="absolute bottom-6 text-xs text-mute z-10">
+                <p>© 2026 Centro de Salud Materno Infantil San Genaro de Villa</p>
+            </footer>
         </div>
     );
 };
