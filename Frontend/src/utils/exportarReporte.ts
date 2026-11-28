@@ -1,7 +1,4 @@
 // CSV (separador ';' + BOM UTF-8 para Excel) y PDF (jsPDF + autotable).
-import { jsPDF } from 'jspdf';
-import autoTable from 'jspdf-autotable';
-
 import { ReporteCita, ReporteTotales } from '../types';
 
 function hoyStr(): string {
@@ -22,7 +19,7 @@ function descargarArchivo(contenido: BlobPart, tipo: string, nombre: string) {
 }
 
 // ---------- CSV ----------
-function csvCampo(v: any): string {
+function csvCampo(v: unknown): string {
     const s = v === null || v === undefined ? '' : String(v);
     return `"${s.replace(/"/g, '""')}"`;
 }
@@ -53,11 +50,16 @@ export function exportarReporteCSV(citas: ReporteCita[]) {
 }
 
 // ---------- PDF ----------
-export function exportarReportePDF(
+export async function exportarReportePDF(
     citas: ReporteCita[],
     totales: ReporteTotales,
     infoFiltros: string,
-) {
+): Promise<void> {
+    const [{ jsPDF }, { default: autoTable }] = await Promise.all([
+        import('jspdf'),
+        import('jspdf-autotable'),
+    ]);
+
     const doc = new jsPDF({ orientation: 'landscape' });
 
     doc.setFontSize(14);

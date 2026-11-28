@@ -101,7 +101,7 @@ export const Reportes = () => {
     const descargar = () => {
         if (citas.length === 0 || !totales) return;
         if (formato === 'CSV') exportarReporteCSV(citas);
-        else exportarReportePDF(citas, totales, metaTexto);
+        else void exportarReportePDF(citas, totales, metaTexto);
     };
     
     return (
